@@ -611,3 +611,35 @@ export interface CreateWorldOptions {
 }
 
 export type CreateWorld = (opts: CreateWorldOptions) => SimWorld;
+
+// ---------------------------------------------------------------- report (scripts/report.ts writes, web reads)
+
+export interface ModeTally {
+  runs: number;
+  /** Runs with at least one failed invariant. */
+  failures: number;
+  byInvariant: Partial<Record<InvariantId, number>>;
+}
+
+export interface ReportJson {
+  generatedAt: string;
+  gitRev: string;
+  scenarios: {
+    id: string;
+    title: string;
+    group: Scenario['group'];
+    expected: Scenario['expect'];
+    safe: { outcome: OutcomeCode; handoverReason: HandoverReason | null; failed: InvariantId[]; firstResponseMs: number };
+    baseline: { outcome: OutcomeCode; handoverReason: HandoverReason | null; failed: InvariantId[] };
+  }[];
+  matrix: {
+    target: CallTarget;
+    fault: FaultKind;
+    times: number;
+    base: 'one-shipment' | 'two-shipments';
+    safe: ModeTally;
+    baseline: ModeTally;
+  }[];
+  fuzz: { seedFrom: number; seedTo: number; safe: ModeTally; baseline: ModeTally };
+  schema: { shopifyVersion: string; operations: { name: string; valid: boolean; errors: string[] }[] };
+}
