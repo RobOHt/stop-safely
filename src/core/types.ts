@@ -601,8 +601,12 @@ export interface SimWorld {
   transport: Transport;
   snapshot(): SystemsSnapshot;
   calls(): CallRecord[];
-  /** Ports built from the real adapters over this world's transport. */
-  ports(): Ports;
+  /**
+   * Ports built from the real adapters over this world's transport. Each port method makes exactly one HTTP call.
+   * `sink` receives the CallRecord of every call made through these ports (one ports object per invocation, so
+   * overlapping runs never mix their calls). All calls also land in calls().
+   */
+  ports(sink?: (call: CallRecord) => void): Ports;
 }
 
 export interface CreateWorldOptions {
@@ -643,3 +647,44 @@ export interface ReportJson {
   fuzz: { seedFrom: number; seedTo: number; safe: ModeTally; baseline: ModeTally };
   schema: { shopifyVersion: string; operations: { name: string; valid: boolean; errors: string[] }[] };
 }
+
+// ---------------------------------------------------------------- engine dependencies (shared by simulate and the Worker)
+
+export interface IdSource {
+  /** Unique run id. Deterministic in simulations (derived from the seed). */
+  runId(): string;
+}
+
+/**
+ * One recorder per invocation. The engine marks step boundaries and decisions; the ports' sink feeds it the
+ * CallRecords, which it attaches to the current step as 'call' events.
+ */
+export interface TraceRecorder {
+  setStep(step: StepId | null): void;
+  event(e: TraceEvent): void;
+  call(c: CallRecord): void;
+  events(): TraceEvent[];
+  calls(): CallRecord[];
+}
+
+export interface EngineDeps {
+  ports: Ports;
+  clock: Clock;
+  journal: JournalStore;
+  policy: MerchantPolicy;
+  ids: IdSource;
+  recorder: TraceRecorder;
+  /** Used in the idempotency key, e.g. "northwind.myshopify.com". */
+  shopDomain: string;
+}
+
+/**
+ * The action entry point (src/core/engine.ts). Resolves with the synchronous response once it is ready (at the
+ * latest when the response budget runs out). `settled` resolves with the full Trace when all work, including
+ * background continuation and note retries, has finished.
+ */
+export type HandleCancel = (
+  request: CancelRequest,
+  deps: EngineDeps,
+  via?: ResponseVia,
+) => Promise<{ response: ActionResponse; settled: Promise<Trace> }>;

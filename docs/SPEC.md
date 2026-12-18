@@ -166,7 +166,11 @@ Checked after every simulated run, safe and baseline alike (`src/core/invariants
 // src/core/simulate.ts
 export function simulate(scenario: Scenario, opts: { mode: RunMode; seed?: number }): Promise<SimResult>;
 // src/core/engine.ts (used by simulate and by the Worker)
-export function handleCancel(request: CancelRequest, deps: EngineDeps, via?: ResponseVia): Promise<{ response: ActionResponse; settled: Promise<void> }>;
+export const handleCancel: HandleCancel; // (request, deps, via?) => Promise<{ response, settled: Promise<Trace> }>
+export function createTraceRecorder(): TraceRecorder;           // src/core/trace.ts
+export function createMemoryJournal(): JournalStore;            // src/core/journal.ts
+// src/sim/world.ts
+export const createWorld: CreateWorld;                          // world.ports(sink) gives per invocation ports
 ```
 
 `simulate` builds the world, takes the before snapshot, invokes the action (twice at once for duplicate_call), lets background work settle on the virtual clock, makes one follow up call if the first answer was IN_PROGRESS (after `check_again_after_seconds`), takes the after snapshot and checks the invariants. Same scenario and seed give the same SimResult byte for byte.
