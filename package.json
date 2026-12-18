@@ -1,0 +1,40 @@
+{
+  "name": "stop-safely",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "A cancel and refund action for AI support agents (built to plug into a Gorgias AI Agent custom action) that can break at any step and still never leave Shopify and the warehouse out of step. Independent demo with wire level simulators of Shopify, ShipBob and the Gorgias REST API.",
+  "license": "MIT",
+  "scripts": {
+    "dev": "vite --config web/vite.config.ts",
+    "build": "vite build --config web/vite.config.ts",
+    "preview": "vite preview --config web/vite.config.ts",
+    "typecheck": "tsc --noEmit -p tsconfig.json",
+    "test": "vitest run",
+    "e2e": "playwright test",
+    "report": "tsx scripts/report.ts",
+    "schemas": "tsx scripts/fetch-schemas.ts",
+    "ci": "bash scripts/ci.sh",
+    "deploy": "bash scripts/deploy.sh"
+  },
+  "dependencies": {
+    "react": "19.3.1",
+    "react-dom": "19.3.1",
+    "uuid": "14.0.3"
+  },
+  "devDependencies": {
+    "@cloudflare/workers-types": "5.20261217.1",
+    "@playwright/test": "1.66.1",
+    "@types/node": "26.6.12",
+    "@types/react": "19.3.4",
+    "@types/react-dom": "19.3.0",
+    "@vitejs/plugin-react": "6.3.1",
+    "ajv": "8.20.0",
+    "graphql": "17.1.0",
+    "tsx": "4.23.16",
+    "typescript": "7.1.2",
+    "vite": "8.4.4",
+    "vitest": "5.1.2",
+    "wrangler": "4.172.1"
+  }
+}
