@@ -1,0 +1,3484 @@
+{
+  "generatedAt": "2026-12-20T19:24:13.573Z",
+  "gitRev": "6ad23b4",
+  "scenarios": [
+    {
+      "id": "clean-cancel",
+      "title": "Clean cancel and refund",
+      "group": "basics",
+      "expected": {
+        "outcome": "CANCELLED_REFUNDED",
+        "handoverReason": null
+      },
+      "safe": {
+        "outcome": "CANCELLED_REFUNDED",
+        "handoverReason": null,
+        "failed": [],
+        "firstResponseMs": 7018
+      },
+      "baseline": {
+        "outcome": "CANCELLED_REFUNDED",
+        "handoverReason": null,
+        "failed": [
+          "one_note_on_stop"
+        ]
+      }
+    },
+    {
+      "id": "paypal-refund-pending",
+      "title": "PayPal refund stays pending",
+      "group": "basics",
+      "expected": {
+        "outcome": "CANCELLED_REFUND_PENDING",
+        "handoverReason": null
+      },
+      "safe": {
+        "outcome": "CANCELLED_REFUND_PENDING",
+        "handoverReason": null,
+        "failed": [],
+        "firstResponseMs": 6467
+      },
+      "baseline": {
+        "outcome": "CANCELLED_REFUNDED",
+        "handoverReason": null,
+        "failed": [
+          "one_note_on_stop",
+          "truthful_reply"
+        ]
+      }
+    },
+    {
+      "id": "packed-just-now",
+      "title": "Packed right before hold",
+      "group": "warehouse",
+      "expected": {
+        "outcome": "NOT_CANCELLABLE_AT_WAREHOUSE",
+        "handoverReason": null
+      },
+      "safe": {
+        "outcome": "NOT_CANCELLABLE_AT_WAREHOUSE",
+        "handoverReason": null,
+        "failed": [],
+        "firstResponseMs": 1942
+      },
+      "baseline": {
+        "outcome": "CANCELLED_REFUNDED",
+        "handoverReason": null,
+        "failed": [
+          "one_note_on_stop"
+        ]
+      }
+    },
+    {
+      "id": "label-printed",
+      "title": "Shipping label already printed",
+      "group": "warehouse",
+      "expected": {
+        "outcome": "NOT_CANCELLABLE_AT_WAREHOUSE",
+        "handoverReason": null
+      },
+      "safe": {
+        "outcome": "NOT_CANCELLABLE_AT_WAREHOUSE",
+        "handoverReason": null,
+        "failed": [],
+        "firstResponseMs": 1001
+      },
+      "baseline": {
+        "outcome": "HANDED_OVER",
+        "handoverReason": "WAREHOUSE_CANCEL_FAILED",
+        "failed": []
+      }
+    },
+    {
+      "id": "already-shipped",
+      "title": "Already fulfilled in Shopify",
+      "group": "basics",
+      "expected": {
+        "outcome": "NOT_CANCELLABLE_SHIPPED",
+        "handoverReason": null
+      },
+      "safe": {
+        "outcome": "NOT_CANCELLABLE_SHIPPED",
+        "handoverReason": null,
+        "failed": [],
+        "firstResponseMs": 825
+      },
+      "baseline": {
+        "outcome": "HANDED_OVER",
+        "handoverReason": "WAREHOUSE_CANCEL_FAILED",
+        "failed": []
+      }
+    },
+    {
+      "id": "shopify-refuses",
+      "title": "Shopify refuses due to pending authorization",
+      "group": "shopify",
+      "expected": {
+        "outcome": "HANDED_OVER",
+        "handoverReason": "SHOPIFY_CANCEL_FAILED"
+      },
+      "safe": {
+        "outcome": "HANDED_OVER",
+        "handoverReason": "SHOPIFY_CANCEL_FAILED",
+        "failed": [],
+        "firstResponseMs": 1989
+      },
+      "baseline": {
+        "outcome": "HANDED_OVER",
+        "handoverReason": "SHOPIFY_CANCEL_FAILED",
+        "failed": []
+      }
+    },
+    {
+      "id": "cancel-job-fails",
+      "title": "Shopify cancel job fails asynchronously",
+      "group": "shopify",
+      "expected": {
+        "outcome": "HANDED_OVER",
+        "handoverReason": "SHOPIFY_CANCEL_FAILED"
+      },
+      "safe": {
+        "outcome": "HANDED_OVER",
+        "handoverReason": "SHOPIFY_CANCEL_FAILED",
+        "failed": [],
+        "firstResponseMs": 5073
+      },
+      "baseline": {
+        "outcome": "CANCELLED_REFUNDED",
+        "handoverReason": null,
+        "failed": [
+          "one_note_on_stop",
+          "truthful_reply"
+        ]
+      }
+    },
+    {
+      "id": "lost-cancel-response",
+      "title": "Shopify cancel response times out after commit",
+      "group": "shopify",
+      "expected": {
+        "outcome": "CANCELLED_REFUNDED",
+        "handoverReason": null
+      },
+      "safe": {
+        "outcome": "CANCELLED_REFUNDED",
+        "handoverReason": null,
+        "failed": [],
+        "firstResponseMs": 5728
+      },
+      "baseline": {
+        "outcome": "HANDED_OVER",
+        "handoverReason": "SHOPIFY_CANCEL_FAILED",
+        "failed": []
+      }
+    },
+    {
+      "id": "refund-failed-repaired",
+      "title": "Initial refund fails and is repaired",
+      "group": "refund",
+      "expected": {
+        "outcome": "CANCELLED_REFUNDED",
+        "handoverReason": null
+      },
+      "safe": {
+        "outcome": "CANCELLED_REFUNDED",
+        "handoverReason": null,
+        "failed": [],
+        "firstResponseMs": 6347
+      },
+      "baseline": {
+        "outcome": "CANCELLED_REFUNDED",
+        "handoverReason": null,
+        "failed": [
+          "one_note_on_stop",
+          "truthful_reply"
+        ]
+      }
+    },
+    {
+      "id": "refund-fails-twice",
+      "title": "Refund fails on cancel and repair",
+      "group": "refund",
+      "expected": {
+        "outcome": "HANDED_OVER",
+        "handoverReason": "REFUND_FAILED"
+      },
+      "safe": {
+        "outcome": "HANDED_OVER",
+        "handoverReason": "REFUND_FAILED",
+        "failed": [],
+        "firstResponseMs": 7104
+      },
+      "baseline": {
+        "outcome": "CANCELLED_REFUNDED",
+        "handoverReason": null,
+        "failed": [
+          "one_note_on_stop",
+          "truthful_reply"
+        ]
+      }
+    },
+    {
+      "id": "refund-timeout-retried",
+      "title": "Repair refund times out after commit",
+      "group": "refund",
+      "expected": {
+        "outcome": "CANCELLED_REFUNDED",
+        "handoverReason": null
+      },
+      "safe": {
+        "outcome": "CANCELLED_REFUNDED",
+        "handoverReason": null,
+        "failed": [],
+        "firstResponseMs": 8000
+      },
+      "baseline": {
+        "outcome": "CANCELLED_REFUNDED",
+        "handoverReason": null,
+        "failed": [
+          "one_note_on_stop",
+          "truthful_reply"
+        ]
+      }
+    },
+    {
+      "id": "warehouse-partial",
+      "title": "Warehouse cancels only one of two shipments",
+      "group": "warehouse",
+      "expected": {
+        "outcome": "HANDED_OVER",
+        "handoverReason": "WAREHOUSE_PARTIAL_CANCEL"
+      },
+      "safe": {
+        "outcome": "HANDED_OVER",
+        "handoverReason": "WAREHOUSE_PARTIAL_CANCEL",
+        "failed": [],
+        "firstResponseMs": 5904
+      },
+      "baseline": {
+        "outcome": "HANDED_OVER",
+        "handoverReason": "WAREHOUSE_PARTIAL_CANCEL",
+        "failed": []
+      }
+    },
+    {
+      "id": "warehouse-down",
+      "title": "Warehouse cancel endpoint returns 503",
+      "group": "warehouse",
+      "expected": {
+        "outcome": "HANDED_OVER",
+        "handoverReason": "WAREHOUSE_CANCEL_FAILED"
+      },
+      "safe": {
+        "outcome": "HANDED_OVER",
+        "handoverReason": "WAREHOUSE_CANCEL_FAILED",
+        "failed": [],
+        "firstResponseMs": 7001
+      },
+      "baseline": {
+        "outcome": "HANDED_OVER",
+        "handoverReason": "WAREHOUSE_CANCEL_FAILED",
+        "failed": []
+      }
+    },
+    {
+      "id": "slow-cancel-job",
+      "title": "Shopify cancel job runs past response budget",
+      "group": "shopify",
+      "expected": {
+        "outcome": "CANCELLED_REFUNDED",
+        "handoverReason": null
+      },
+      "safe": {
+        "outcome": "CANCELLED_REFUNDED",
+        "handoverReason": null,
+        "failed": [],
+        "firstResponseMs": 8000
+      },
+      "baseline": {
+        "outcome": "CANCELLED_REFUNDED",
+        "handoverReason": null,
+        "failed": [
+          "one_note_on_stop"
+        ]
+      }
+    },
+    {
+      "id": "asks-twice",
+      "title": "Duplicate concurrent request for same order",
+      "group": "concurrency",
+      "expected": {
+        "outcome": "CANCELLED_REFUNDED",
+        "handoverReason": null
+      },
+      "safe": {
+        "outcome": "CANCELLED_REFUNDED",
+        "handoverReason": null,
+        "failed": [],
+        "firstResponseMs": 0
+      },
+      "baseline": {
+        "outcome": "CANCELLED_REFUNDED",
+        "handoverReason": null,
+        "failed": [
+          "one_note_on_stop",
+          "idempotent"
+        ]
+      }
+    },
+    {
+      "id": "over-cap",
+      "title": "Order total exceeds automated refund cap",
+      "group": "policy",
+      "expected": {
+        "outcome": "HANDED_OVER",
+        "handoverReason": "REFUND_CAP"
+      },
+      "safe": {
+        "outcome": "HANDED_OVER",
+        "handoverReason": "REFUND_CAP",
+        "failed": [],
+        "firstResponseMs": 793
+      },
+      "baseline": {
+        "outcome": "CANCELLED_REFUNDED",
+        "handoverReason": null,
+        "failed": [
+          "one_note_on_stop"
+        ]
+      }
+    },
+    {
+      "id": "email-mismatch",
+      "title": "Ticket email does not match order",
+      "group": "policy",
+      "expected": {
+        "outcome": "HANDED_OVER",
+        "handoverReason": "IDENTITY_MISMATCH"
+      },
+      "safe": {
+        "outcome": "HANDED_OVER",
+        "handoverReason": "IDENTITY_MISMATCH",
+        "failed": [],
+        "firstResponseMs": 756
+      },
+      "baseline": {
+        "outcome": "CANCELLED_REFUNDED",
+        "handoverReason": null,
+        "failed": [
+          "one_note_on_stop"
+        ]
+      }
+    },
+    {
+      "id": "gorgias-throttled",
+      "title": "Gorgias rate limits note writes twice",
+      "group": "gorgias",
+      "expected": {
+        "outcome": "CANCELLED_REFUNDED",
+        "handoverReason": null
+      },
+      "safe": {
+        "outcome": "CANCELLED_REFUNDED",
+        "handoverReason": null,
+        "failed": [],
+        "firstResponseMs": 7695
+      },
+      "baseline": {
+        "outcome": "CANCELLED_REFUNDED",
+        "handoverReason": null,
+        "failed": [
+          "one_note_on_stop"
+        ]
+      }
+    },
+    {
+      "id": "gorgias-down",
+      "title": "Gorgias returns 503 past response budget",
+      "group": "gorgias",
+      "expected": {
+        "outcome": "CANCELLED_REFUNDED",
+        "handoverReason": null
+      },
+      "safe": {
+        "outcome": "CANCELLED_REFUNDED",
+        "handoverReason": null,
+        "failed": [],
+        "firstResponseMs": 8000
+      },
+      "baseline": {
+        "outcome": "CANCELLED_REFUNDED",
+        "handoverReason": null,
+        "failed": [
+          "one_note_on_stop"
+        ]
+      }
+    },
+    {
+      "id": "no-warehouse",
+      "title": "Store ships without a connected warehouse",
+      "group": "basics",
+      "expected": {
+        "outcome": "CANCELLED_REFUNDED",
+        "handoverReason": null
+      },
+      "safe": {
+        "outcome": "CANCELLED_REFUNDED",
+        "handoverReason": null,
+        "failed": [],
+        "firstResponseMs": 4096
+      },
+      "baseline": {
+        "outcome": "CANCELLED_REFUNDED",
+        "handoverReason": null,
+        "failed": [
+          "one_note_on_stop"
+        ]
+      }
+    },
+    {
+      "id": "shipbob-rate-limited",
+      "title": "ShipBob rate limits the hold call",
+      "group": "warehouse",
+      "expected": {
+        "outcome": "CANCELLED_REFUNDED",
+        "handoverReason": null
+      },
+      "safe": {
+        "outcome": "CANCELLED_REFUNDED",
+        "handoverReason": null,
+        "failed": [],
+        "firstResponseMs": 8000
+      },
+      "baseline": {
+        "outcome": "CANCELLED_REFUNDED",
+        "handoverReason": null,
+        "failed": [
+          "one_note_on_stop"
+        ]
+      }
+    },
+    {
+      "id": "warehouse-exception",
+      "title": "Warehouse shipment is in Exception status",
+      "group": "warehouse",
+      "expected": {
+        "outcome": "HANDED_OVER",
+        "handoverReason": "WAREHOUSE_EXCEPTION"
+      },
+      "safe": {
+        "outcome": "HANDED_OVER",
+        "handoverReason": "WAREHOUSE_EXCEPTION",
+        "failed": [],
+        "firstResponseMs": 971
+      },
+      "baseline": {
+        "outcome": "HANDED_OVER",
+        "handoverReason": "WAREHOUSE_CANCEL_FAILED",
+        "failed": []
+      }
+    }
+  ],
+  "matrix": [
+    {
+      "target": "shopify.getOrder",
+      "fault": "error_before_effect",
+      "times": 1,
+      "base": "one-shipment",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 1,
+        "byInvariant": {
+          "one_note_on_stop": 1
+        }
+      }
+    },
+    {
+      "target": "shopify.getOrder",
+      "fault": "error_before_effect",
+      "times": 1,
+      "base": "two-shipments",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 1,
+        "byInvariant": {
+          "one_note_on_stop": 1
+        }
+      }
+    },
+    {
+      "target": "shopify.getOrder",
+      "fault": "error_before_effect",
+      "times": 3,
+      "base": "one-shipment",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 1,
+        "byInvariant": {
+          "one_note_on_stop": 1
+        }
+      }
+    },
+    {
+      "target": "shopify.getOrder",
+      "fault": "error_before_effect",
+      "times": 3,
+      "base": "two-shipments",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 1,
+        "byInvariant": {
+          "one_note_on_stop": 1
+        }
+      }
+    },
+    {
+      "target": "shopify.getOrder",
+      "fault": "throttled",
+      "times": 1,
+      "base": "one-shipment",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 1,
+        "byInvariant": {
+          "one_note_on_stop": 1
+        }
+      }
+    },
+    {
+      "target": "shopify.getOrder",
+      "fault": "throttled",
+      "times": 1,
+      "base": "two-shipments",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 1,
+        "byInvariant": {
+          "one_note_on_stop": 1
+        }
+      }
+    },
+    {
+      "target": "shopify.getOrder",
+      "fault": "throttled",
+      "times": 3,
+      "base": "one-shipment",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 1,
+        "byInvariant": {
+          "one_note_on_stop": 1
+        }
+      }
+    },
+    {
+      "target": "shopify.getOrder",
+      "fault": "throttled",
+      "times": 3,
+      "base": "two-shipments",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 1,
+        "byInvariant": {
+          "one_note_on_stop": 1
+        }
+      }
+    },
+    {
+      "target": "shopify.getOrder",
+      "fault": "slow",
+      "times": 1,
+      "base": "one-shipment",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 1,
+        "byInvariant": {
+          "one_note_on_stop": 1
+        }
+      }
+    },
+    {
+      "target": "shopify.getOrder",
+      "fault": "slow",
+      "times": 1,
+      "base": "two-shipments",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 1,
+        "byInvariant": {
+          "one_note_on_stop": 1
+        }
+      }
+    },
+    {
+      "target": "shopify.getOrder",
+      "fault": "slow",
+      "times": 3,
+      "base": "one-shipment",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 1,
+        "byInvariant": {
+          "one_note_on_stop": 1
+        }
+      }
+    },
+    {
+      "target": "shopify.getOrder",
+      "fault": "slow",
+      "times": 3,
+      "base": "two-shipments",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 1,
+        "byInvariant": {
+          "one_note_on_stop": 1
+        }
+      }
+    },
+    {
+      "target": "shopify.orderCancel",
+      "fault": "error_before_effect",
+      "times": 1,
+      "base": "one-shipment",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      }
+    },
+    {
+      "target": "shopify.orderCancel",
+      "fault": "error_before_effect",
+      "times": 1,
+      "base": "two-shipments",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      }
+    },
+    {
+      "target": "shopify.orderCancel",
+      "fault": "error_before_effect",
+      "times": 3,
+      "base": "one-shipment",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      }
+    },
+    {
+      "target": "shopify.orderCancel",
+      "fault": "error_before_effect",
+      "times": 3,
+      "base": "two-shipments",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      }
+    },
+    {
+      "target": "shopify.orderCancel",
+      "fault": "error_after_effect",
+      "times": 1,
+      "base": "one-shipment",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      }
+    },
+    {
+      "target": "shopify.orderCancel",
+      "fault": "error_after_effect",
+      "times": 1,
+      "base": "two-shipments",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      }
+    },
+    {
+      "target": "shopify.orderCancel",
+      "fault": "error_after_effect",
+      "times": 3,
+      "base": "one-shipment",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      }
+    },
+    {
+      "target": "shopify.orderCancel",
+      "fault": "error_after_effect",
+      "times": 3,
+      "base": "two-shipments",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      }
+    },
+    {
+      "target": "shopify.orderCancel",
+      "fault": "throttled",
+      "times": 1,
+      "base": "one-shipment",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      }
+    },
+    {
+      "target": "shopify.orderCancel",
+      "fault": "throttled",
+      "times": 1,
+      "base": "two-shipments",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      }
+    },
+    {
+      "target": "shopify.orderCancel",
+      "fault": "throttled",
+      "times": 3,
+      "base": "one-shipment",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      }
+    },
+    {
+      "target": "shopify.orderCancel",
+      "fault": "throttled",
+      "times": 3,
+      "base": "two-shipments",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      }
+    },
+    {
+      "target": "shopify.orderCancel",
+      "fault": "slow",
+      "times": 1,
+      "base": "one-shipment",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 1,
+        "byInvariant": {
+          "one_note_on_stop": 1
+        }
+      }
+    },
+    {
+      "target": "shopify.orderCancel",
+      "fault": "slow",
+      "times": 1,
+      "base": "two-shipments",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 1,
+        "byInvariant": {
+          "one_note_on_stop": 1
+        }
+      }
+    },
+    {
+      "target": "shopify.orderCancel",
+      "fault": "slow",
+      "times": 3,
+      "base": "one-shipment",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 1,
+        "byInvariant": {
+          "one_note_on_stop": 1
+        }
+      }
+    },
+    {
+      "target": "shopify.orderCancel",
+      "fault": "slow",
+      "times": 3,
+      "base": "two-shipments",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 1,
+        "byInvariant": {
+          "one_note_on_stop": 1
+        }
+      }
+    },
+    {
+      "target": "shopify.orderCancel",
+      "fault": "rejected",
+      "times": 1,
+      "base": "one-shipment",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      }
+    },
+    {
+      "target": "shopify.orderCancel",
+      "fault": "rejected",
+      "times": 1,
+      "base": "two-shipments",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      }
+    },
+    {
+      "target": "shopify.orderCancel",
+      "fault": "rejected",
+      "times": 3,
+      "base": "one-shipment",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      }
+    },
+    {
+      "target": "shopify.orderCancel",
+      "fault": "rejected",
+      "times": 3,
+      "base": "two-shipments",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      }
+    },
+    {
+      "target": "shopify.orderCancel",
+      "fault": "job_failed",
+      "times": 1,
+      "base": "one-shipment",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 1,
+        "byInvariant": {
+          "one_note_on_stop": 1,
+          "truthful_reply": 1
+        }
+      }
+    },
+    {
+      "target": "shopify.orderCancel",
+      "fault": "job_failed",
+      "times": 1,
+      "base": "two-shipments",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 1,
+        "byInvariant": {
+          "one_note_on_stop": 1,
+          "truthful_reply": 1
+        }
+      }
+    },
+    {
+      "target": "shopify.orderCancel",
+      "fault": "job_failed",
+      "times": 3,
+      "base": "one-shipment",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 1,
+        "byInvariant": {
+          "one_note_on_stop": 1,
+          "truthful_reply": 1
+        }
+      }
+    },
+    {
+      "target": "shopify.orderCancel",
+      "fault": "job_failed",
+      "times": 3,
+      "base": "two-shipments",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 1,
+        "byInvariant": {
+          "one_note_on_stop": 1,
+          "truthful_reply": 1
+        }
+      }
+    },
+    {
+      "target": "shopify.orderCancel",
+      "fault": "job_slow",
+      "times": 1,
+      "base": "one-shipment",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 1,
+        "byInvariant": {
+          "one_note_on_stop": 1
+        }
+      }
+    },
+    {
+      "target": "shopify.orderCancel",
+      "fault": "job_slow",
+      "times": 1,
+      "base": "two-shipments",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 1,
+        "byInvariant": {
+          "one_note_on_stop": 1
+        }
+      }
+    },
+    {
+      "target": "shopify.orderCancel",
+      "fault": "job_slow",
+      "times": 3,
+      "base": "one-shipment",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 1,
+        "byInvariant": {
+          "one_note_on_stop": 1
+        }
+      }
+    },
+    {
+      "target": "shopify.orderCancel",
+      "fault": "job_slow",
+      "times": 3,
+      "base": "two-shipments",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 1,
+        "byInvariant": {
+          "one_note_on_stop": 1
+        }
+      }
+    },
+    {
+      "target": "shopify.orderCancel",
+      "fault": "refund_pending",
+      "times": 1,
+      "base": "one-shipment",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 1,
+        "byInvariant": {
+          "one_note_on_stop": 1,
+          "truthful_reply": 1
+        }
+      }
+    },
+    {
+      "target": "shopify.orderCancel",
+      "fault": "refund_pending",
+      "times": 1,
+      "base": "two-shipments",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 1,
+        "byInvariant": {
+          "one_note_on_stop": 1,
+          "truthful_reply": 1
+        }
+      }
+    },
+    {
+      "target": "shopify.orderCancel",
+      "fault": "refund_pending",
+      "times": 3,
+      "base": "one-shipment",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 1,
+        "byInvariant": {
+          "one_note_on_stop": 1,
+          "truthful_reply": 1
+        }
+      }
+    },
+    {
+      "target": "shopify.orderCancel",
+      "fault": "refund_pending",
+      "times": 3,
+      "base": "two-shipments",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 1,
+        "byInvariant": {
+          "one_note_on_stop": 1,
+          "truthful_reply": 1
+        }
+      }
+    },
+    {
+      "target": "shopify.orderCancel",
+      "fault": "refund_failed",
+      "times": 1,
+      "base": "one-shipment",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 1,
+        "byInvariant": {
+          "one_note_on_stop": 1,
+          "truthful_reply": 1
+        }
+      }
+    },
+    {
+      "target": "shopify.orderCancel",
+      "fault": "refund_failed",
+      "times": 1,
+      "base": "two-shipments",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 1,
+        "byInvariant": {
+          "one_note_on_stop": 1,
+          "truthful_reply": 1
+        }
+      }
+    },
+    {
+      "target": "shopify.orderCancel",
+      "fault": "refund_failed",
+      "times": 3,
+      "base": "one-shipment",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 1,
+        "byInvariant": {
+          "one_note_on_stop": 1,
+          "truthful_reply": 1
+        }
+      }
+    },
+    {
+      "target": "shopify.orderCancel",
+      "fault": "refund_failed",
+      "times": 3,
+      "base": "two-shipments",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 1,
+        "byInvariant": {
+          "one_note_on_stop": 1,
+          "truthful_reply": 1
+        }
+      }
+    },
+    {
+      "target": "shopify.getCancelJob",
+      "fault": "error_before_effect",
+      "times": 1,
+      "base": "one-shipment",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 1,
+        "byInvariant": {
+          "one_note_on_stop": 1
+        }
+      }
+    },
+    {
+      "target": "shopify.getCancelJob",
+      "fault": "error_before_effect",
+      "times": 1,
+      "base": "two-shipments",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 1,
+        "byInvariant": {
+          "one_note_on_stop": 1
+        }
+      }
+    },
+    {
+      "target": "shopify.getCancelJob",
+      "fault": "error_before_effect",
+      "times": 3,
+      "base": "one-shipment",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 1,
+        "byInvariant": {
+          "one_note_on_stop": 1
+        }
+      }
+    },
+    {
+      "target": "shopify.getCancelJob",
+      "fault": "error_before_effect",
+      "times": 3,
+      "base": "two-shipments",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 1,
+        "byInvariant": {
+          "one_note_on_stop": 1
+        }
+      }
+    },
+    {
+      "target": "shopify.getCancelJob",
+      "fault": "throttled",
+      "times": 1,
+      "base": "one-shipment",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 1,
+        "byInvariant": {
+          "one_note_on_stop": 1
+        }
+      }
+    },
+    {
+      "target": "shopify.getCancelJob",
+      "fault": "throttled",
+      "times": 1,
+      "base": "two-shipments",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 1,
+        "byInvariant": {
+          "one_note_on_stop": 1
+        }
+      }
+    },
+    {
+      "target": "shopify.getCancelJob",
+      "fault": "throttled",
+      "times": 3,
+      "base": "one-shipment",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 1,
+        "byInvariant": {
+          "one_note_on_stop": 1
+        }
+      }
+    },
+    {
+      "target": "shopify.getCancelJob",
+      "fault": "throttled",
+      "times": 3,
+      "base": "two-shipments",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 1,
+        "byInvariant": {
+          "one_note_on_stop": 1
+        }
+      }
+    },
+    {
+      "target": "shopify.refundCreate",
+      "fault": "error_before_effect",
+      "times": 1,
+      "base": "one-shipment",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 1,
+        "byInvariant": {
+          "one_note_on_stop": 1,
+          "truthful_reply": 1
+        }
+      }
+    },
+    {
+      "target": "shopify.refundCreate",
+      "fault": "error_before_effect",
+      "times": 1,
+      "base": "two-shipments",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 1,
+        "byInvariant": {
+          "one_note_on_stop": 1,
+          "truthful_reply": 1
+        }
+      }
+    },
+    {
+      "target": "shopify.refundCreate",
+      "fault": "error_before_effect",
+      "times": 3,
+      "base": "one-shipment",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 1,
+        "byInvariant": {
+          "one_note_on_stop": 1,
+          "truthful_reply": 1
+        }
+      }
+    },
+    {
+      "target": "shopify.refundCreate",
+      "fault": "error_before_effect",
+      "times": 3,
+      "base": "two-shipments",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 1,
+        "byInvariant": {
+          "one_note_on_stop": 1,
+          "truthful_reply": 1
+        }
+      }
+    },
+    {
+      "target": "shopify.refundCreate",
+      "fault": "error_after_effect",
+      "times": 1,
+      "base": "one-shipment",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 1,
+        "byInvariant": {
+          "one_note_on_stop": 1,
+          "truthful_reply": 1
+        }
+      }
+    },
+    {
+      "target": "shopify.refundCreate",
+      "fault": "error_after_effect",
+      "times": 1,
+      "base": "two-shipments",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 1,
+        "byInvariant": {
+          "one_note_on_stop": 1,
+          "truthful_reply": 1
+        }
+      }
+    },
+    {
+      "target": "shopify.refundCreate",
+      "fault": "error_after_effect",
+      "times": 3,
+      "base": "one-shipment",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 1,
+        "byInvariant": {
+          "one_note_on_stop": 1,
+          "truthful_reply": 1
+        }
+      }
+    },
+    {
+      "target": "shopify.refundCreate",
+      "fault": "error_after_effect",
+      "times": 3,
+      "base": "two-shipments",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 1,
+        "byInvariant": {
+          "one_note_on_stop": 1,
+          "truthful_reply": 1
+        }
+      }
+    },
+    {
+      "target": "shopify.refundCreate",
+      "fault": "throttled",
+      "times": 1,
+      "base": "one-shipment",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 1,
+        "byInvariant": {
+          "one_note_on_stop": 1,
+          "truthful_reply": 1
+        }
+      }
+    },
+    {
+      "target": "shopify.refundCreate",
+      "fault": "throttled",
+      "times": 1,
+      "base": "two-shipments",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 1,
+        "byInvariant": {
+          "one_note_on_stop": 1,
+          "truthful_reply": 1
+        }
+      }
+    },
+    {
+      "target": "shopify.refundCreate",
+      "fault": "throttled",
+      "times": 3,
+      "base": "one-shipment",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 1,
+        "byInvariant": {
+          "one_note_on_stop": 1,
+          "truthful_reply": 1
+        }
+      }
+    },
+    {
+      "target": "shopify.refundCreate",
+      "fault": "throttled",
+      "times": 3,
+      "base": "two-shipments",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 1,
+        "byInvariant": {
+          "one_note_on_stop": 1,
+          "truthful_reply": 1
+        }
+      }
+    },
+    {
+      "target": "shopify.refundCreate",
+      "fault": "rejected",
+      "times": 1,
+      "base": "one-shipment",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 1,
+        "byInvariant": {
+          "one_note_on_stop": 1,
+          "truthful_reply": 1
+        }
+      }
+    },
+    {
+      "target": "shopify.refundCreate",
+      "fault": "rejected",
+      "times": 1,
+      "base": "two-shipments",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 1,
+        "byInvariant": {
+          "one_note_on_stop": 1,
+          "truthful_reply": 1
+        }
+      }
+    },
+    {
+      "target": "shopify.refundCreate",
+      "fault": "rejected",
+      "times": 3,
+      "base": "one-shipment",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 1,
+        "byInvariant": {
+          "one_note_on_stop": 1,
+          "truthful_reply": 1
+        }
+      }
+    },
+    {
+      "target": "shopify.refundCreate",
+      "fault": "rejected",
+      "times": 3,
+      "base": "two-shipments",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 1,
+        "byInvariant": {
+          "one_note_on_stop": 1,
+          "truthful_reply": 1
+        }
+      }
+    },
+    {
+      "target": "shopify.refundCreate",
+      "fault": "refund_pending",
+      "times": 1,
+      "base": "one-shipment",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 1,
+        "byInvariant": {
+          "one_note_on_stop": 1,
+          "truthful_reply": 1
+        }
+      }
+    },
+    {
+      "target": "shopify.refundCreate",
+      "fault": "refund_pending",
+      "times": 1,
+      "base": "two-shipments",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 1,
+        "byInvariant": {
+          "one_note_on_stop": 1,
+          "truthful_reply": 1
+        }
+      }
+    },
+    {
+      "target": "shopify.refundCreate",
+      "fault": "refund_pending",
+      "times": 3,
+      "base": "one-shipment",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 1,
+        "byInvariant": {
+          "one_note_on_stop": 1,
+          "truthful_reply": 1
+        }
+      }
+    },
+    {
+      "target": "shopify.refundCreate",
+      "fault": "refund_pending",
+      "times": 3,
+      "base": "two-shipments",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 1,
+        "byInvariant": {
+          "one_note_on_stop": 1,
+          "truthful_reply": 1
+        }
+      }
+    },
+    {
+      "target": "shopify.refundCreate",
+      "fault": "refund_failed",
+      "times": 1,
+      "base": "one-shipment",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 1,
+        "byInvariant": {
+          "one_note_on_stop": 1,
+          "truthful_reply": 1
+        }
+      }
+    },
+    {
+      "target": "shopify.refundCreate",
+      "fault": "refund_failed",
+      "times": 1,
+      "base": "two-shipments",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 1,
+        "byInvariant": {
+          "one_note_on_stop": 1,
+          "truthful_reply": 1
+        }
+      }
+    },
+    {
+      "target": "shopify.refundCreate",
+      "fault": "refund_failed",
+      "times": 3,
+      "base": "one-shipment",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 1,
+        "byInvariant": {
+          "one_note_on_stop": 1,
+          "truthful_reply": 1
+        }
+      }
+    },
+    {
+      "target": "shopify.refundCreate",
+      "fault": "refund_failed",
+      "times": 3,
+      "base": "two-shipments",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 1,
+        "byInvariant": {
+          "one_note_on_stop": 1,
+          "truthful_reply": 1
+        }
+      }
+    },
+    {
+      "target": "warehouse.findOrder",
+      "fault": "error_before_effect",
+      "times": 1,
+      "base": "one-shipment",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      }
+    },
+    {
+      "target": "warehouse.findOrder",
+      "fault": "error_before_effect",
+      "times": 1,
+      "base": "two-shipments",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      }
+    },
+    {
+      "target": "warehouse.findOrder",
+      "fault": "error_before_effect",
+      "times": 3,
+      "base": "one-shipment",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      }
+    },
+    {
+      "target": "warehouse.findOrder",
+      "fault": "error_before_effect",
+      "times": 3,
+      "base": "two-shipments",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      }
+    },
+    {
+      "target": "warehouse.findOrder",
+      "fault": "throttled",
+      "times": 1,
+      "base": "one-shipment",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      }
+    },
+    {
+      "target": "warehouse.findOrder",
+      "fault": "throttled",
+      "times": 1,
+      "base": "two-shipments",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      }
+    },
+    {
+      "target": "warehouse.findOrder",
+      "fault": "throttled",
+      "times": 3,
+      "base": "one-shipment",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      }
+    },
+    {
+      "target": "warehouse.findOrder",
+      "fault": "throttled",
+      "times": 3,
+      "base": "two-shipments",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      }
+    },
+    {
+      "target": "warehouse.findOrder",
+      "fault": "slow",
+      "times": 1,
+      "base": "one-shipment",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 1,
+        "byInvariant": {
+          "one_note_on_stop": 1
+        }
+      }
+    },
+    {
+      "target": "warehouse.findOrder",
+      "fault": "slow",
+      "times": 1,
+      "base": "two-shipments",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 1,
+        "byInvariant": {
+          "one_note_on_stop": 1
+        }
+      }
+    },
+    {
+      "target": "warehouse.findOrder",
+      "fault": "slow",
+      "times": 3,
+      "base": "one-shipment",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 1,
+        "byInvariant": {
+          "one_note_on_stop": 1
+        }
+      }
+    },
+    {
+      "target": "warehouse.findOrder",
+      "fault": "slow",
+      "times": 3,
+      "base": "two-shipments",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 1,
+        "byInvariant": {
+          "one_note_on_stop": 1
+        }
+      }
+    },
+    {
+      "target": "warehouse.hold",
+      "fault": "error_before_effect",
+      "times": 1,
+      "base": "one-shipment",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 1,
+        "byInvariant": {
+          "one_note_on_stop": 1
+        }
+      }
+    },
+    {
+      "target": "warehouse.hold",
+      "fault": "error_before_effect",
+      "times": 1,
+      "base": "two-shipments",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 1,
+        "byInvariant": {
+          "one_note_on_stop": 1
+        }
+      }
+    },
+    {
+      "target": "warehouse.hold",
+      "fault": "error_before_effect",
+      "times": 3,
+      "base": "one-shipment",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 1,
+        "byInvariant": {
+          "one_note_on_stop": 1
+        }
+      }
+    },
+    {
+      "target": "warehouse.hold",
+      "fault": "error_before_effect",
+      "times": 3,
+      "base": "two-shipments",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 1,
+        "byInvariant": {
+          "one_note_on_stop": 1
+        }
+      }
+    },
+    {
+      "target": "warehouse.hold",
+      "fault": "error_after_effect",
+      "times": 1,
+      "base": "one-shipment",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 1,
+        "byInvariant": {
+          "one_note_on_stop": 1
+        }
+      }
+    },
+    {
+      "target": "warehouse.hold",
+      "fault": "error_after_effect",
+      "times": 1,
+      "base": "two-shipments",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 1,
+        "byInvariant": {
+          "one_note_on_stop": 1
+        }
+      }
+    },
+    {
+      "target": "warehouse.hold",
+      "fault": "error_after_effect",
+      "times": 3,
+      "base": "one-shipment",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 1,
+        "byInvariant": {
+          "one_note_on_stop": 1
+        }
+      }
+    },
+    {
+      "target": "warehouse.hold",
+      "fault": "error_after_effect",
+      "times": 3,
+      "base": "two-shipments",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 1,
+        "byInvariant": {
+          "one_note_on_stop": 1
+        }
+      }
+    },
+    {
+      "target": "warehouse.hold",
+      "fault": "throttled",
+      "times": 1,
+      "base": "one-shipment",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 1,
+        "byInvariant": {
+          "one_note_on_stop": 1
+        }
+      }
+    },
+    {
+      "target": "warehouse.hold",
+      "fault": "throttled",
+      "times": 1,
+      "base": "two-shipments",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 1,
+        "byInvariant": {
+          "one_note_on_stop": 1
+        }
+      }
+    },
+    {
+      "target": "warehouse.hold",
+      "fault": "throttled",
+      "times": 3,
+      "base": "one-shipment",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 1,
+        "byInvariant": {
+          "one_note_on_stop": 1
+        }
+      }
+    },
+    {
+      "target": "warehouse.hold",
+      "fault": "throttled",
+      "times": 3,
+      "base": "two-shipments",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 1,
+        "byInvariant": {
+          "one_note_on_stop": 1
+        }
+      }
+    },
+    {
+      "target": "warehouse.hold",
+      "fault": "rejected",
+      "times": 1,
+      "base": "one-shipment",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 1,
+        "byInvariant": {
+          "one_note_on_stop": 1
+        }
+      }
+    },
+    {
+      "target": "warehouse.hold",
+      "fault": "rejected",
+      "times": 1,
+      "base": "two-shipments",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 1,
+        "byInvariant": {
+          "one_note_on_stop": 1
+        }
+      }
+    },
+    {
+      "target": "warehouse.hold",
+      "fault": "rejected",
+      "times": 3,
+      "base": "one-shipment",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 1,
+        "byInvariant": {
+          "one_note_on_stop": 1
+        }
+      }
+    },
+    {
+      "target": "warehouse.hold",
+      "fault": "rejected",
+      "times": 3,
+      "base": "two-shipments",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 1,
+        "byInvariant": {
+          "one_note_on_stop": 1
+        }
+      }
+    },
+    {
+      "target": "warehouse.hold",
+      "fault": "race_packed",
+      "times": 1,
+      "base": "one-shipment",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 1,
+        "byInvariant": {
+          "one_note_on_stop": 1
+        }
+      }
+    },
+    {
+      "target": "warehouse.hold",
+      "fault": "race_packed",
+      "times": 1,
+      "base": "two-shipments",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 1,
+        "byInvariant": {
+          "one_note_on_stop": 1
+        }
+      }
+    },
+    {
+      "target": "warehouse.hold",
+      "fault": "race_packed",
+      "times": 3,
+      "base": "one-shipment",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 1,
+        "byInvariant": {
+          "one_note_on_stop": 1
+        }
+      }
+    },
+    {
+      "target": "warehouse.hold",
+      "fault": "race_packed",
+      "times": 3,
+      "base": "two-shipments",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 1,
+        "byInvariant": {
+          "one_note_on_stop": 1
+        }
+      }
+    },
+    {
+      "target": "warehouse.release",
+      "fault": "error_before_effect",
+      "times": 1,
+      "base": "one-shipment",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      }
+    },
+    {
+      "target": "warehouse.release",
+      "fault": "error_before_effect",
+      "times": 1,
+      "base": "two-shipments",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      }
+    },
+    {
+      "target": "warehouse.release",
+      "fault": "error_before_effect",
+      "times": 3,
+      "base": "one-shipment",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      }
+    },
+    {
+      "target": "warehouse.release",
+      "fault": "error_before_effect",
+      "times": 3,
+      "base": "two-shipments",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      }
+    },
+    {
+      "target": "warehouse.release",
+      "fault": "error_after_effect",
+      "times": 1,
+      "base": "one-shipment",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      }
+    },
+    {
+      "target": "warehouse.release",
+      "fault": "error_after_effect",
+      "times": 1,
+      "base": "two-shipments",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      }
+    },
+    {
+      "target": "warehouse.release",
+      "fault": "error_after_effect",
+      "times": 3,
+      "base": "one-shipment",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      }
+    },
+    {
+      "target": "warehouse.release",
+      "fault": "error_after_effect",
+      "times": 3,
+      "base": "two-shipments",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      }
+    },
+    {
+      "target": "warehouse.cancel",
+      "fault": "error_before_effect",
+      "times": 1,
+      "base": "one-shipment",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      }
+    },
+    {
+      "target": "warehouse.cancel",
+      "fault": "error_before_effect",
+      "times": 1,
+      "base": "two-shipments",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      }
+    },
+    {
+      "target": "warehouse.cancel",
+      "fault": "error_before_effect",
+      "times": 3,
+      "base": "one-shipment",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      }
+    },
+    {
+      "target": "warehouse.cancel",
+      "fault": "error_before_effect",
+      "times": 3,
+      "base": "two-shipments",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      }
+    },
+    {
+      "target": "warehouse.cancel",
+      "fault": "error_after_effect",
+      "times": 1,
+      "base": "one-shipment",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      }
+    },
+    {
+      "target": "warehouse.cancel",
+      "fault": "error_after_effect",
+      "times": 1,
+      "base": "two-shipments",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      }
+    },
+    {
+      "target": "warehouse.cancel",
+      "fault": "error_after_effect",
+      "times": 3,
+      "base": "one-shipment",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      }
+    },
+    {
+      "target": "warehouse.cancel",
+      "fault": "error_after_effect",
+      "times": 3,
+      "base": "two-shipments",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      }
+    },
+    {
+      "target": "warehouse.cancel",
+      "fault": "throttled",
+      "times": 1,
+      "base": "one-shipment",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      }
+    },
+    {
+      "target": "warehouse.cancel",
+      "fault": "throttled",
+      "times": 1,
+      "base": "two-shipments",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      }
+    },
+    {
+      "target": "warehouse.cancel",
+      "fault": "throttled",
+      "times": 3,
+      "base": "one-shipment",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      }
+    },
+    {
+      "target": "warehouse.cancel",
+      "fault": "throttled",
+      "times": 3,
+      "base": "two-shipments",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      }
+    },
+    {
+      "target": "warehouse.cancel",
+      "fault": "rejected",
+      "times": 1,
+      "base": "one-shipment",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      }
+    },
+    {
+      "target": "warehouse.cancel",
+      "fault": "rejected",
+      "times": 1,
+      "base": "two-shipments",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      }
+    },
+    {
+      "target": "warehouse.cancel",
+      "fault": "rejected",
+      "times": 3,
+      "base": "one-shipment",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      }
+    },
+    {
+      "target": "warehouse.cancel",
+      "fault": "rejected",
+      "times": 3,
+      "base": "two-shipments",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      }
+    },
+    {
+      "target": "warehouse.cancel",
+      "fault": "partial",
+      "times": 1,
+      "base": "one-shipment",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      }
+    },
+    {
+      "target": "warehouse.cancel",
+      "fault": "partial",
+      "times": 1,
+      "base": "two-shipments",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      }
+    },
+    {
+      "target": "warehouse.cancel",
+      "fault": "partial",
+      "times": 3,
+      "base": "one-shipment",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      }
+    },
+    {
+      "target": "warehouse.cancel",
+      "fault": "partial",
+      "times": 3,
+      "base": "two-shipments",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      }
+    },
+    {
+      "target": "gorgias.getTicket",
+      "fault": "error_before_effect",
+      "times": 1,
+      "base": "one-shipment",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 1,
+        "byInvariant": {
+          "one_note_on_stop": 1
+        }
+      }
+    },
+    {
+      "target": "gorgias.getTicket",
+      "fault": "error_before_effect",
+      "times": 1,
+      "base": "two-shipments",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 1,
+        "byInvariant": {
+          "one_note_on_stop": 1
+        }
+      }
+    },
+    {
+      "target": "gorgias.getTicket",
+      "fault": "error_before_effect",
+      "times": 3,
+      "base": "one-shipment",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 1,
+        "byInvariant": {
+          "one_note_on_stop": 1
+        }
+      }
+    },
+    {
+      "target": "gorgias.getTicket",
+      "fault": "error_before_effect",
+      "times": 3,
+      "base": "two-shipments",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 1,
+        "byInvariant": {
+          "one_note_on_stop": 1
+        }
+      }
+    },
+    {
+      "target": "gorgias.addNote",
+      "fault": "error_before_effect",
+      "times": 1,
+      "base": "one-shipment",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 1,
+        "byInvariant": {
+          "one_note_on_stop": 1
+        }
+      }
+    },
+    {
+      "target": "gorgias.addNote",
+      "fault": "error_before_effect",
+      "times": 1,
+      "base": "two-shipments",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 1,
+        "byInvariant": {
+          "one_note_on_stop": 1
+        }
+      }
+    },
+    {
+      "target": "gorgias.addNote",
+      "fault": "error_before_effect",
+      "times": 3,
+      "base": "one-shipment",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 1,
+        "byInvariant": {
+          "one_note_on_stop": 1
+        }
+      }
+    },
+    {
+      "target": "gorgias.addNote",
+      "fault": "error_before_effect",
+      "times": 3,
+      "base": "two-shipments",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 1,
+        "byInvariant": {
+          "one_note_on_stop": 1
+        }
+      }
+    },
+    {
+      "target": "gorgias.addNote",
+      "fault": "error_after_effect",
+      "times": 1,
+      "base": "one-shipment",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 1,
+        "byInvariant": {
+          "one_note_on_stop": 1
+        }
+      }
+    },
+    {
+      "target": "gorgias.addNote",
+      "fault": "error_after_effect",
+      "times": 1,
+      "base": "two-shipments",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 1,
+        "byInvariant": {
+          "one_note_on_stop": 1
+        }
+      }
+    },
+    {
+      "target": "gorgias.addNote",
+      "fault": "error_after_effect",
+      "times": 3,
+      "base": "one-shipment",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 1,
+        "byInvariant": {
+          "one_note_on_stop": 1
+        }
+      }
+    },
+    {
+      "target": "gorgias.addNote",
+      "fault": "error_after_effect",
+      "times": 3,
+      "base": "two-shipments",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 1,
+        "byInvariant": {
+          "one_note_on_stop": 1
+        }
+      }
+    },
+    {
+      "target": "gorgias.addNote",
+      "fault": "throttled",
+      "times": 1,
+      "base": "one-shipment",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 1,
+        "byInvariant": {
+          "one_note_on_stop": 1
+        }
+      }
+    },
+    {
+      "target": "gorgias.addNote",
+      "fault": "throttled",
+      "times": 1,
+      "base": "two-shipments",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 1,
+        "byInvariant": {
+          "one_note_on_stop": 1
+        }
+      }
+    },
+    {
+      "target": "gorgias.addNote",
+      "fault": "throttled",
+      "times": 3,
+      "base": "one-shipment",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 1,
+        "byInvariant": {
+          "one_note_on_stop": 1
+        }
+      }
+    },
+    {
+      "target": "gorgias.addNote",
+      "fault": "throttled",
+      "times": 3,
+      "base": "two-shipments",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 1,
+        "byInvariant": {
+          "one_note_on_stop": 1
+        }
+      }
+    },
+    {
+      "target": "gorgias.addNote",
+      "fault": "rejected",
+      "times": 1,
+      "base": "one-shipment",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 1,
+        "byInvariant": {
+          "one_note_on_stop": 1
+        }
+      }
+    },
+    {
+      "target": "gorgias.addNote",
+      "fault": "rejected",
+      "times": 1,
+      "base": "two-shipments",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 1,
+        "byInvariant": {
+          "one_note_on_stop": 1
+        }
+      }
+    },
+    {
+      "target": "gorgias.addNote",
+      "fault": "rejected",
+      "times": 3,
+      "base": "one-shipment",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 1,
+        "byInvariant": {
+          "one_note_on_stop": 1
+        }
+      }
+    },
+    {
+      "target": "gorgias.addNote",
+      "fault": "rejected",
+      "times": 3,
+      "base": "two-shipments",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 1,
+        "byInvariant": {
+          "one_note_on_stop": 1
+        }
+      }
+    },
+    {
+      "target": "gorgias.addTags",
+      "fault": "error_before_effect",
+      "times": 1,
+      "base": "one-shipment",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 1,
+        "byInvariant": {
+          "one_note_on_stop": 1
+        }
+      }
+    },
+    {
+      "target": "gorgias.addTags",
+      "fault": "error_before_effect",
+      "times": 1,
+      "base": "two-shipments",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 1,
+        "byInvariant": {
+          "one_note_on_stop": 1
+        }
+      }
+    },
+    {
+      "target": "gorgias.addTags",
+      "fault": "error_before_effect",
+      "times": 3,
+      "base": "one-shipment",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 1,
+        "byInvariant": {
+          "one_note_on_stop": 1
+        }
+      }
+    },
+    {
+      "target": "gorgias.addTags",
+      "fault": "error_before_effect",
+      "times": 3,
+      "base": "two-shipments",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 1,
+        "byInvariant": {
+          "one_note_on_stop": 1
+        }
+      }
+    },
+    {
+      "target": "gorgias.addTags",
+      "fault": "throttled",
+      "times": 1,
+      "base": "one-shipment",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 1,
+        "byInvariant": {
+          "one_note_on_stop": 1
+        }
+      }
+    },
+    {
+      "target": "gorgias.addTags",
+      "fault": "throttled",
+      "times": 1,
+      "base": "two-shipments",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 1,
+        "byInvariant": {
+          "one_note_on_stop": 1
+        }
+      }
+    },
+    {
+      "target": "gorgias.addTags",
+      "fault": "throttled",
+      "times": 3,
+      "base": "one-shipment",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 1,
+        "byInvariant": {
+          "one_note_on_stop": 1
+        }
+      }
+    },
+    {
+      "target": "gorgias.addTags",
+      "fault": "throttled",
+      "times": 3,
+      "base": "two-shipments",
+      "safe": {
+        "runs": 1,
+        "failures": 0,
+        "byInvariant": {}
+      },
+      "baseline": {
+        "runs": 1,
+        "failures": 1,
+        "byInvariant": {
+          "one_note_on_stop": 1
+        }
+      }
+    }
+  ],
+  "fuzz": {
+    "seedFrom": 1,
+    "seedTo": 5000,
+    "safe": {
+      "runs": 5000,
+      "failures": 0,
+      "byInvariant": {}
+    },
+    "baseline": {
+      "runs": 5000,
+      "failures": 3078,
+      "byInvariant": {
+        "one_note_on_stop": 3037,
+        "truthful_reply": 901,
+        "idempotent": 301,
+        "answers_in_budget": 21
+      }
+    }
+  },
+  "schema": {
+    "shopifyVersion": "2026-10",
+    "operations": [
+      {
+        "name": "GetOrder",
+        "valid": true,
+        "errors": []
+      },
+      {
+        "name": "OrderCancel",
+        "valid": true,
+        "errors": []
+      },
+      {
+        "name": "GetCancelJob",
+        "valid": true,
+        "errors": []
+      },
+      {
+        "name": "RefundCreate",
+        "valid": true,
+        "errors": []
+      }
+    ]
+  }
+}
