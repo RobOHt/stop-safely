@@ -1,0 +1,15 @@
+name = "stop-safely"
+main = "src/index.ts"
+compatibility_date = "2026-12-01"
+
+[vars]
+DEMO_MODE = "true"
+SHOPIFY_SHOP = "northwind.myshopify.com"
+
+[[durable_objects.bindings]]
+name = "ORDER_RUNS"
+class_name = "OrderRunDO"
+
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["OrderRunDO"]
